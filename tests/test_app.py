@@ -25,12 +25,15 @@ class Validation(unittest.TestCase):
         with self.assertRaises(ValueError):app.validate(self.payload(providers=['http://localhost']))
     def test_provider_dedup(self):self.assertEqual(app.validate(self.payload(providers=['twilio','twilio']))['providers'],['twilio'])
     def test_catalog_count(self):self.assertEqual(len(app.CATALOG),20);self.assertEqual(len({c['id'] for c in app.CATALOG}),20)
+    def test_all_runnable_tools_validate(self):
+        runnable=[c['id'] for c in app.CATALOG if c['mode']!='import']
+        self.assertEqual(app.validate(self.payload(providers=runnable))['providers'],runnable)
 
 class Collectors(unittest.TestCase):
     def setUp(self):self.ctx=app.validate({'consent':True,'phone':'+12025550123','region':'US','username':'example_demo','name':'Ada Lovelace','providers':[]})
     @patch.dict(os.environ,{},clear=True)
     def test_missing_credentials(self):
-        for tool in app.CONFIG:self.assertEqual(app.collect(tool,self.ctx)['status'],'NEEDS_CREDENTIALS')
+        for tool in app.CONFIG:self.assertEqual(app.collect(tool,self.ctx)['status'],'FREE_MODE_DISABLED' if tool in ('twilio','numverify','vonage') else 'NEEDS_CREDENTIALS')
     @patch.dict(os.environ,{},clear=True)
     def test_disabled_clis(self):
         for tool in ['sherlock','maigret','phoneinfoga']:self.assertEqual(app.collect(tool,self.ctx)['status'],'CLI_DISABLED')
@@ -41,21 +44,21 @@ class Collectors(unittest.TestCase):
     def test_no_results(self,get):self.assertEqual(app.collect('wikidata',self.ctx)['status'],'NO_RESULTS')
     @patch('app.request_json',side_effect=app.ProviderError('RATE_LIMITED','Provider returned HTTP 429.'))
     def test_rate_limit(self,get):self.assertEqual(app.collect('wikidata',self.ctx)['status'],'RATE_LIMITED')
-    @patch.dict(os.environ,{'NUMVERIFY_KEY':'test_secret'},clear=True)
+    @patch.dict(os.environ,{'FREE_ONLY':'0','NUMVERIFY_KEY':'test_secret'},clear=True)
     @patch('app.request_json',return_value={'success':False,'error':{'info':'test_secret'}})
     def test_api_error_redacted(self,get):
         r=app.collect('numverify',self.ctx);self.assertEqual(r['status'],'PROVIDER_ERROR');self.assertNotIn('test_secret',json.dumps(r))
-    @patch.dict(os.environ,{'NUMVERIFY_KEY':'test_secret'},clear=True)
+    @patch.dict(os.environ,{'FREE_ONLY':'0','NUMVERIFY_KEY':'test_secret'},clear=True)
     @patch('app.request_json',return_value={'valid':True,'carrier':'Example','line_type':'mobile','country_code':'US','international_format':'+12025550123'})
     def test_numverify(self,get):self.assertEqual(app.collect('numverify',self.ctx)['data']['carrier'],'Example')
-    @patch.dict(os.environ,{'TWILIO_ACCOUNT_SID':'example','TWILIO_AUTH_TOKEN':'secret'},clear=True)
+    @patch.dict(os.environ,{'FREE_ONLY':'0','TWILIO_ACCOUNT_SID':'example','TWILIO_AUTH_TOKEN':'secret'},clear=True)
     @patch('app.request_json',return_value={'valid':True,'phone_number':'+12025550123','country_code':'US','account_sid':'private'})
     def test_twilio_minimizes(self,get):
         r=app.collect('twilio',self.ctx);self.assertTrue(r['data']['valid']);self.assertNotIn('account_sid',r['data'])
-    @patch.dict(os.environ,{'VONAGE_JWT':'secret'},clear=True)
+    @patch.dict(os.environ,{'FREE_ONLY':'0','VONAGE_JWT':'secret'},clear=True)
     @patch('app.request_json',return_value={'insights':{'format':{'status':{'code':'OK'},'is_format_valid':True}}})
     def test_vonage(self,get):self.assertTrue(app.collect('vonage',self.ctx)['data']['is_format_valid'])
-    @patch.dict(os.environ,{'VONAGE_JWT':'secret'},clear=True)
+    @patch.dict(os.environ,{'FREE_ONLY':'0','VONAGE_JWT':'secret'},clear=True)
     @patch('app.request_json',return_value={'insights':{'format':{'status':{'code':'NO_COVERAGE'}}}})
     def test_vonage_failure(self,get):self.assertEqual(app.collect('vonage',self.ctx)['status'],'PROVIDER_ERROR')
     @patch.dict(os.environ,{'ORCID_TOKEN':'secret'},clear=True)
@@ -69,6 +72,16 @@ class Collectors(unittest.TestCase):
     def test_malformed_provider(self,get):self.assertEqual(app.collect('wikidata',self.ctx)['status'],'INVALID_RESPONSE')
     def test_missing_input(self):
         self.ctx['name']='';self.assertEqual(app.collect('wikidata',self.ctx)['status'],'MISSING_INPUT')
+    @patch.dict(os.environ,{'FREE_ONLY':'1','TWILIO_ACCOUNT_SID':'example','TWILIO_AUTH_TOKEN':'private'},clear=True)
+    @patch('app.request_json')
+    def test_free_only_does_not_call_account_service(self,get):
+        self.assertEqual(app.collect('twilio',self.ctx)['status'],'FREE_MODE_DISABLED');get.assert_not_called()
+    def test_child_environment_drops_credentials(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'GITHUB_TOKEN':'private','OPENAI_API_KEY':'private','TWILIO_AUTH_TOKEN':'private','SECRET_OTHER':'private'}):
+            env=app.child_environment(tmp)
+            for key in ['GITHUB_TOKEN','OPENAI_API_KEY','TWILIO_AUTH_TOKEN','SECRET_OTHER']:self.assertNotIn(key,env)
+            self.assertIn(tmp,env['HOME'])
     @patch('app.subprocess.run')
     def test_cli_no_shell(self,run):
         run.return_value.returncode=0;run.return_value.stdout='candidate';run.return_value.stderr=''
@@ -87,7 +100,7 @@ class HTTP(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):cls.server.shutdown();cls.server.server_close();cls.thread.join()
     def test_health_no_secrets(self):
-        with patch.dict(os.environ,{'NUMVERIFY_KEY':'never_print_me'}),urlopen(self.base+'/api/health') as r:
+        with patch.dict(os.environ,{'FREE_ONLY':'0','NUMVERIFY_KEY':'never_print_me'}),urlopen(self.base+'/api/health') as r:
             body=r.read().decode();self.assertNotIn('never_print_me',body);self.assertEqual(len(json.loads(body)['collectors']),20)
     def test_public_page(self):
         with urlopen(self.base+'/') as r:self.assertEqual(r.status,200);self.assertIn(b'Signal Desk',r.read())

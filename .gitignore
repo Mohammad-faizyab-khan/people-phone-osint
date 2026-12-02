@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 reports/
 test-output/
+.tools/
+.tool-logs/

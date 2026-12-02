@@ -29,3 +29,15 @@ Twilio, Vonage, Numverify, ORCID and OpenAlex were tested with mocked responses,
 The eleven report-import integrations preserve generic JSON/CSV/TXT as unverified evidence. They do not claim to execute the external applications, parse all proprietary export formats, or prove correctness of upstream findings.
 
 No real person's private phone number or private dossier was used in testing. No provider secrets, downloaded reports or private case inputs are published by the deployment workflow.
+
+## Free-integration expansion — December 3, 2026
+
+The expanded suites pass 37 Python tests and 24 JavaScript tests. Additional checks cover credential stripping, free-only service blocking, job-token authorization, cancellation concurrency, expiry, candidate URL deduplication, graph escaping, case restoration and evidence exchange.
+
+Pinned Phunter, SearchPhone, Blackbird, Social Analyzer 0.45 and NExfil 1.0.6 were smoke-run with synthetic identifiers. Some upstream endpoints denied requests or produced weak candidate detections, so these remain PARTIAL or COMPLETED_UNVERIFIED rather than identity confirmation. PhoneInfoga 2.11.0 was checksum-verified and run with a reserved fictional number; generated search links are not search results. No paid endpoint or breach-data endpoint is enabled in the free configuration.
+
+The new WhatsMyName checker uses 24 public-platform rules from the archived dataset with original attribution. Rule results are not verified identities. Report-exchange integrations remain external applications rather than automatic collectors.
+
+The actual SpiderFoot sfp_phone plugin also executed headlessly against a reserved fictional number. Recon-ng is a Linux-only runtime adapter and is validated in the Codespace rather than represented as Windows-compatible.
+
+Anonymous ORCID and OpenAlex searches returned HTTP 200 during live access checks with synthetic search strings; these no longer require configured credentials in free mode. Twilio/Vonage/Numverify remain disabled.

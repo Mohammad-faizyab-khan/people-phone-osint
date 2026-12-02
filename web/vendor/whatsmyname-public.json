@@ -1,0 +1,373 @@
+{
+  "license": [
+    "Copyright (C) 2015-2026 Micah Hoffman",
+    "This work is licensed under the Creative Commons Attribution-ShareAlike",
+    "4.0 International License. To view a copy of this license, visit",
+    "http://creativecommons.org/licenses/by-sa/4.0/ or send a letter to",
+    "Creative Commons, PO Box 1866, Mountain View, CA 94042, USA."
+  ],
+  "authors": [
+    "3xp0rt",
+    "AlexisPradoOficial",
+    "funnyzak",
+    "jschibberges",
+    "mbiesiad",
+    "Micah Hoffman",
+    "mtedholm",
+    "NovaCode37",
+    "Owen Ross"
+  ],
+  "source": "https://github.com/WebBreacher/WhatsMyName",
+  "original_sha256": "a8b8385bee4b4c79f1fcdd458749ec89ba9d8dab94230353d09020b90b436324",
+  "changes": "Selected public creative, professional and coding platform rules. Original upstream project archived November 2026. Rules remain unverified and may be outdated.",
+  "sites": [
+    {
+      "name": "about.me",
+      "uri_check": "https://about.me/{account}",
+      "e_code": 200,
+      "e_string": " | about.me",
+      "m_string": "<title>about.me</title>",
+      "m_code": 404,
+      "known": [
+        "john",
+        "jill"
+      ],
+      "cat": "social"
+    },
+    {
+      "name": "Behance",
+      "uri_check": "https://www.behance.net/{account}",
+      "e_code": 200,
+      "e_string": "\"entityOwners\":[{\"username",
+      "m_string": "\"entityOwners\":[]",
+      "m_code": 404,
+      "known": [
+        "mangarawma",
+        "atelieravocado"
+      ],
+      "cat": "business"
+    },
+    {
+      "name": "Bitbucket",
+      "uri_check": "https://bitbucket.org/!api/2.0/repositories/{account}?page=1&pagelen=25&sort=-updated_on&q=&fields=-values.owner%2C-values.workspace",
+      "uri_pretty": "https://bitbucket.org/{account}/workspace/repositories/",
+      "e_code": 200,
+      "e_string": "\"full_name\":",
+      "m_string": "\"message\":\"No workspace with identifier",
+      "m_code": 404,
+      "known": [
+        "jlippuner",
+        "memahaxx"
+      ],
+      "cat": "coding",
+      "protection": [
+        "other"
+      ]
+    },
+    {
+      "name": "Codeberg",
+      "uri_check": "https://codeberg.org/api/v1/users/{account}",
+      "uri_pretty": "https://codeberg.org/{account}",
+      "e_code": 200,
+      "e_string": "\"id\":",
+      "m_string": "user redirect does not exist",
+      "m_code": 404,
+      "known": [
+        "tivasyk",
+        "happy"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "Codewars",
+      "uri_check": "https://www.codewars.com/api/v1/users/{account}",
+      "uri_pretty": "https://www.codewars.com/users/{account}",
+      "e_code": 200,
+      "e_string": "\"id\":",
+      "m_string": "\"reason\":\"not found\"",
+      "m_code": 404,
+      "known": [
+        "john",
+        "reds"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "dev.to",
+      "uri_check": "https://dev.to/api/users/by_username?url={account}",
+      "uri_pretty": "https://dev.to/{account}",
+      "e_code": 200,
+      "e_string": "\"id\":",
+      "m_string": "\"status\":404",
+      "m_code": 404,
+      "known": [
+        "john",
+        "bob"
+      ],
+      "cat": "coding",
+      "protection": [
+        "other"
+      ]
+    },
+    {
+      "name": "devRant",
+      "uri_check": "https://devrant.com/api/get-user-id?app=3&username={account}",
+      "uri_pretty": "https://devrant.com/users/{account}",
+      "e_code": 200,
+      "e_string": "\"success\":true",
+      "m_string": "\"success\":false",
+      "m_code": 400,
+      "known": [
+        "dfox",
+        "trogus"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "Dribbble",
+      "uri_check": "https://dribbble.com/{account}",
+      "e_code": 200,
+      "e_string": " | Dribbble",
+      "m_string": "(404)</title>",
+      "m_code": 404,
+      "known": [
+        "UI8",
+        "keeplegend"
+      ],
+      "cat": "art"
+    },
+    {
+      "name": "Flickr",
+      "uri_check": "https://www.flickr.com/photos/{account}/",
+      "e_code": 200,
+      "e_string": "| Flickr",
+      "m_string": "",
+      "m_code": 404,
+      "known": [
+        "glaciernps",
+        "test"
+      ],
+      "cat": "images"
+    },
+    {
+      "name": "GitLab",
+      "uri_check": "https://gitlab.com/api/v4/users?username={account}",
+      "uri_pretty": "https://gitlab.com/{account}",
+      "e_code": 200,
+      "e_string": "\"id\":",
+      "m_string": "[]",
+      "m_code": 200,
+      "known": [
+        "skennedy",
+        "KennBro"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "Hacker News",
+      "uri_check": "https://hacker-news.firebaseio.com/v0/user/{account}.json?print=pretty",
+      "uri_pretty": "https://news.ycombinator.com/user?id={account}",
+      "e_code": 200,
+      "e_string": "\"id\" :",
+      "m_string": "null",
+      "m_code": 200,
+      "known": [
+        "mubix",
+        "hggh"
+      ],
+      "cat": "tech"
+    },
+    {
+      "name": "HackerRank",
+      "uri_check": "https://www.hackerrank.com/rest/contests/master/hackers/{account}/profile",
+      "uri_pretty": "https://www.hackerrank.com/profile/{account}",
+      "e_code": 200,
+      "e_string": "\"model\":",
+      "m_string": "\"error\":\"Not Found\"",
+      "m_code": 404,
+      "known": [
+        "FMota",
+        "adepanges"
+      ],
+      "cat": "tech",
+      "protection": [
+        "other"
+      ]
+    },
+    {
+      "name": "HuggingFace",
+      "uri_check": "https://huggingface.co/{account}",
+      "e_code": 200,
+      "e_string": "data-target=\"UserProfile\"",
+      "m_string": "content=\"404 – Hugging Face\"",
+      "m_code": 404,
+      "known": [
+        "hack",
+        "dev",
+        "Amanda"
+      ],
+      "cat": "tech"
+    },
+    {
+      "name": "Kaggle",
+      "uri_check": "https://www.kaggle.com/{account}",
+      "e_code": 200,
+      "e_string": "property=\"og:username\"",
+      "m_string": "<title>Kaggle: Your Home for Data Science</title>",
+      "m_code": 404,
+      "known": [
+        "charmq",
+        "tunguz"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "Keybase",
+      "uri_check": "https://keybase.io/_/api/1.0/user/lookup.json?usernames={account}",
+      "uri_pretty": "https://keybase.io/{account}",
+      "e_code": 200,
+      "e_string": "\"id\":",
+      "m_string": "\"them\":[null]",
+      "m_code": 200,
+      "known": [
+        "test",
+        "mubix"
+      ],
+      "cat": "social"
+    },
+    {
+      "name": "LeetCode",
+      "uri_check": "https://leetcode.com/graphql/",
+      "uri_pretty": "https://leetcode.com/u/{account}/",
+      "post_body": "{\"query\":\"query userPublicProfile($username: String!) { matchedUser(username: $username) { username } }\",\"variables\":{\"username\":\"{account}\"},\"operationName\":\"userPublicProfile\"}",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "e_code": 200,
+      "e_string": "\"username\":",
+      "m_string": "\"matchedUser\":null",
+      "m_code": 200,
+      "known": [
+        "aku_2000",
+        "wengh"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "Medium",
+      "uri_check": "https://medium.com/@{account}/about",
+      "strip_bad_char": ".",
+      "e_code": 200,
+      "e_string": "Medium member since",
+      "m_string": "Out of nothing, something",
+      "m_code": 404,
+      "known": [
+        "zulie",
+        "jessicalexicus"
+      ],
+      "cat": "news"
+    },
+    {
+      "name": "npm",
+      "uri_check": "https://www.npmjs.com/~{account}",
+      "e_code": 200,
+      "e_string": "\"id\":",
+      "m_string": "<h1>not found</h1>",
+      "m_code": 404,
+      "known": [
+        "npm",
+        "rich_harris"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "pypi",
+      "uri_check": "https://pypi.org/user/{account}/",
+      "e_code": 200,
+      "e_string": "Profile of",
+      "m_string": "Page Not Found (404) · PyPI",
+      "m_code": 404,
+      "known": [
+        "dev",
+        "pydude"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "Reddit",
+      "uri_check": "https://www.reddit.com/user/{account}/",
+      "e_code": 200,
+      "e_string": "aria-label=\"Profile information",
+      "m_string": "Sorry, nobody on Reddit goes by that name.",
+      "m_code": 200,
+      "known": [
+        "horrible_curiosity",
+        "ExactlySorta"
+      ],
+      "cat": "social",
+      "protection": [
+        "other"
+      ]
+    },
+    {
+      "name": "Replit",
+      "uri_check": "https://replit.com/@{account}",
+      "e_code": 200,
+      "e_string": "\"__typename\":\"User\"",
+      "m_string": "\"statusCode\":404",
+      "m_code": 404,
+      "known": [
+        "wuweijie",
+        "alansmithee"
+      ],
+      "cat": "coding"
+    },
+    {
+      "name": "Sourceforge",
+      "uri_check": "https://sourceforge.net/rest/u/{account}/profile",
+      "uri_pretty": "https://sourceforge.net/u/{account}/profile",
+      "e_code": 200,
+      "e_string": "\"username\":",
+      "m_string": "id=\"message-image-404\"",
+      "m_code": 404,
+      "known": [
+        "alice",
+        "bob"
+      ],
+      "cat": "coding",
+      "protection": [
+        "cloudflare"
+      ]
+    },
+    {
+      "name": "StackOverflow",
+      "uri_check": "https://api.stackexchange.com/2.3/users?order=desc&sort=name&inname={account}&site=stackoverflow",
+      "uri_pretty": "https://stackoverflow.com/users/filter?search={account}",
+      "e_code": 200,
+      "e_string": "\"items\":[{",
+      "m_string": "\"items\":[]",
+      "m_code": 200,
+      "known": [
+        "vonc",
+        "bergi"
+      ],
+      "cat": "coding",
+      "protection": [
+        "cloudflare"
+      ]
+    },
+    {
+      "name": "unsplash",
+      "uri_check": "https://unsplash.com/@{account}",
+      "e_code": 200,
+      "e_string": "| Unsplash Photo Community",
+      "m_string": "Hm, the page you were looking for doesn't seem to exist anymore.",
+      "m_code": 404,
+      "known": [
+        "john",
+        "alex"
+      ],
+      "cat": "images"
+    }
+  ]
+}

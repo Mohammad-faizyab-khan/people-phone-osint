@@ -1,0 +1,26 @@
+{
+  "phunter": {
+    "url": "https://github.com/N0rz3/Phunter.git",
+    "commit": "bedff7bfbaecc7d790d6a30f9823d5eae6e3d547"
+  },
+  "searchphone": {
+    "url": "https://github.com/HackUnderway/SearchPhone.git",
+    "commit": "8cbd65b0b34925cf5c6fe1d19eacf7f49d35bb9e"
+  },
+  "blackbird": {
+    "url": "https://github.com/antoniaci/blackbird.git",
+    "commit": "471ef970b4cd45378de1270c1b2b06687aa158b7"
+  },
+  "spiderfoot": {
+    "url": "https://github.com/smicallef/spiderfoot.git",
+    "commit": "0f815a203afebf05c98b605dba5cf0475a0ee5fd"
+  },
+  "reconng": {
+    "url": "https://github.com/lanmaster53/recon-ng.git",
+    "commit": "32b08fe7b6993ca1f2d8f76ba8f5d23c7f34a11d"
+  },
+  "reconng-marketplace": {
+    "url": "https://github.com/lanmaster53/recon-ng-marketplace.git",
+    "commit": "9527714d2bb38886422bab5f1c4724d4a20d3057"
+  }
+}

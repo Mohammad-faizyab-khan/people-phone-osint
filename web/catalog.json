@@ -1,22 +1,182 @@
 [
- {"id":"phoneinfoga","name":"PhoneInfoga","category":"Phone","mode":"cli","input":"phone","url":"https://github.com/sundowndev/phoneinfoga","note":"Optional installed CLI. Upstream is unmaintained; verify results."},
- {"id":"phunter","name":"Phunter","category":"Phone","mode":"import","url":"https://github.com/N0rz3/Phunter","note":"Import an exported report; no automatic account-registration probing."},
- {"id":"searchphone","name":"SearchPhone","category":"Phone","mode":"import","url":"https://github.com/HackUnderway/SearchPhone","note":"Import its JSON report. Upstream API subscriptions are separate."},
- {"id":"xosint","name":"X-osint","category":"Phone","mode":"import","url":"https://github.com/TermuxHackz/X-osint","note":"Import results from its interactive terminal application."},
- {"id":"twilio","name":"Twilio Lookup","category":"Phone","mode":"api","input":"phone","url":"https://www.twilio.com/docs/lookup/v2-api","note":"Basic format/validity lookup only. Requires server credentials."},
- {"id":"vonage","name":"Vonage Identity Insights","category":"Phone","mode":"api","input":"phone","url":"https://developer.vonage.com/en/identity-insights/overview","note":"Format insight only; requires a valid server-side JWT."},
- {"id":"numverify","name":"Numverify","category":"Phone","mode":"api","input":"phone","url":"https://numverify.com/faq","note":"Validation, carrier and line type. Requires an API key; plan limits apply."},
- {"id":"sherlock","name":"Sherlock","category":"Profiles","mode":"cli","input":"username","url":"https://github.com/sherlock-project/sherlock","note":"Optional CLI; bounded to GitHub and GitLab. Candidate matches require review."},
- {"id":"maigret","name":"Maigret","category":"Profiles","mode":"cli","input":"username","url":"https://github.com/soxoj/maigret","note":"Optional CLI; bounded to a small site set, recursion disabled."},
- {"id":"socialanalyzer","name":"Social Analyzer","category":"Profiles","mode":"import","url":"https://github.com/qeeqbox/social-analyzer","note":"Import results from the separate application."},
- {"id":"blackbird","name":"Blackbird","category":"Profiles","mode":"import","url":"https://github.com/antoniaci/blackbird","note":"Import CSV/JSON/text reports. No automated AI identity conclusions."},
- {"id":"nexfil","name":"NExfil","category":"Profiles","mode":"import","url":"https://github.com/thewhiteh4t/nexfil","note":"Import text results; JSON/CSV support depends on upstream version."},
- {"id":"whatsmyname","name":"WhatsMyName","category":"Profiles","mode":"import","url":"https://github.com/WebBreacher/WhatsMyName","note":"Archived November 2026. Import saved findings, not its site-definition database."},
- {"id":"spiderfoot","name":"SpiderFoot","category":"Evidence","mode":"import","url":"https://github.com/smicallef/spiderfoot","note":"Import CSV/JSON exports from a separately configured instance."},
- {"id":"reconng","name":"Recon-ng","category":"Evidence","mode":"import","url":"https://github.com/lanmaster53/recon-ng","note":"Import reports from its workspace and selected modules."},
- {"id":"maltego","name":"Maltego","category":"Evidence","mode":"import","url":"https://docs.maltego.com/","note":"Import CSV exports. Proprietary graph files and paid transforms remain external."},
- {"id":"orcid","name":"ORCID","category":"Professional","mode":"api","input":"name","url":"https://info.orcid.org/what-is-orcid/services/public-api/","note":"Public researcher search. Requires a public-read token on the server."},
- {"id":"openalex","name":"OpenAlex","category":"Professional","mode":"api","input":"name","url":"https://help.openalex.org/data/authors/","note":"Public author records. API key required for configured server searches."},
- {"id":"wikidata","name":"Wikidata","category":"Professional","mode":"api","input":"name","url":"https://www.wikidata.org/wiki/Wikidata:Data_access","note":"Public entity search; names alone do not establish identity."},
- {"id":"hunchly","name":"Hunchly","category":"Evidence","mode":"import","url":"https://hunch.ly/","note":"Import CSV/JSON/text exports. Capture requires the external Hunchly application."}
+  {
+    "id": "phoneinfoga",
+    "name": "PhoneInfoga",
+    "category": "Phone",
+    "mode": "cli",
+    "input": "phone",
+    "url": "https://github.com/sundowndev/phoneinfoga",
+    "note": "Optional installed CLI. Upstream is unmaintained; verify results."
+  },
+  {
+    "id": "phunter",
+    "name": "Phunter",
+    "category": "Phone",
+    "mode": "cli",
+    "url": "https://github.com/N0rz3/Phunter",
+    "note": "Pinned upstream parser and public-reputation methods. Private-directory and binary spam-verdict helpers are excluded.",
+    "input": "phone"
+  },
+  {
+    "id": "searchphone",
+    "name": "SearchPhone",
+    "category": "Phone",
+    "mode": "cli",
+    "url": "https://github.com/HackUnderway/SearchPhone",
+    "note": "Pinned upstream free methods: local number metadata, DuckDuckGo Instant Answer and Reddit public search. No paid or breach endpoints.",
+    "input": "phone"
+  },
+  {
+    "id": "xosint",
+    "name": "X-osint",
+    "category": "Phone",
+    "mode": "import",
+    "url": "https://github.com/TermuxHackz/X-osint",
+    "note": "Import results from its interactive terminal application."
+  },
+  {
+    "id": "twilio",
+    "name": "Twilio Lookup",
+    "category": "Phone",
+    "mode": "api",
+    "input": "phone",
+    "url": "https://www.twilio.com/docs/lookup/v2-api",
+    "note": "Basic format/validity lookup only. Requires server credentials.",
+    "account_service": true
+  },
+  {
+    "id": "vonage",
+    "name": "Vonage Identity Insights",
+    "category": "Phone",
+    "mode": "api",
+    "input": "phone",
+    "url": "https://developer.vonage.com/en/identity-insights/overview",
+    "note": "Format insight only; requires a valid server-side JWT.",
+    "account_service": true
+  },
+  {
+    "id": "numverify",
+    "name": "Numverify",
+    "category": "Phone",
+    "mode": "api",
+    "input": "phone",
+    "url": "https://numverify.com/faq",
+    "note": "Validation, carrier and line type. Requires an API key; plan limits apply.",
+    "account_service": true
+  },
+  {
+    "id": "sherlock",
+    "name": "Sherlock",
+    "category": "Profiles",
+    "mode": "cli",
+    "input": "username",
+    "url": "https://github.com/sherlock-project/sherlock",
+    "note": "Installed upstream CLI across a bounded set of public professional/coding platforms. Candidate matches require review."
+  },
+  {
+    "id": "maigret",
+    "name": "Maigret",
+    "category": "Profiles",
+    "mode": "cli",
+    "input": "username",
+    "url": "https://github.com/soxoj/maigret",
+    "note": "Installed upstream CLI across a bounded public platform set. No recursion, additional extraction, cookies or AI."
+  },
+  {
+    "id": "socialanalyzer",
+    "name": "Social Analyzer",
+    "category": "Profiles",
+    "mode": "cli",
+    "url": "https://github.com/qeeqbox/social-analyzer",
+    "note": "Upstream public-profile detection on a scoped platform set; certificate verification enforced, without AI or browser automation.",
+    "input": "username"
+  },
+  {
+    "id": "blackbird",
+    "name": "Blackbird",
+    "category": "Profiles",
+    "mode": "cli",
+    "url": "https://github.com/antoniaci/blackbird",
+    "note": "Pinned upstream checker on public professional/coding platforms, without AI, login cookies or automatic updates.",
+    "input": "username"
+  },
+  {
+    "id": "nexfil",
+    "name": "NExfil",
+    "category": "Profiles",
+    "mode": "cli",
+    "url": "https://github.com/thewhiteh4t/nexfil",
+    "note": "Upstream NExfil checker functions with verified TLS on a scoped dataset; no browser bypass.",
+    "input": "username"
+  },
+  {
+    "id": "whatsmyname",
+    "name": "WhatsMyName",
+    "category": "Profiles",
+    "mode": "dataset",
+    "url": "https://github.com/WebBreacher/WhatsMyName",
+    "note": "Live checks from a pinned subset of the archived WhatsMyName dataset. Rules may be outdated; candidates require review.",
+    "input": "username"
+  },
+  {
+    "id": "spiderfoot",
+    "name": "SpiderFoot",
+    "category": "Evidence",
+    "mode": "cli",
+    "url": "https://github.com/smicallef/spiderfoot",
+    "note": "Actual sfp_phone plugin in a headless host: offline carrier-prefix metadata only. Other SpiderFoot modules are not run.",
+    "input": "phone"
+  },
+  {
+    "id": "reconng",
+    "name": "Recon-ng",
+    "category": "Evidence",
+    "mode": "cli",
+    "url": "https://github.com/lanmaster53/recon-ng",
+    "note": "Actual Recon-ng profiler module with 24 curated public-platform rules, isolated workspace, verified HTTPS and no analytics.",
+    "input": "username"
+  },
+  {
+    "id": "maltego",
+    "name": "Maltego",
+    "category": "Evidence",
+    "mode": "import",
+    "url": "https://docs.maltego.com/",
+    "note": "Import CSV exports. Proprietary graph files and paid transforms remain external."
+  },
+  {
+    "id": "orcid",
+    "name": "ORCID",
+    "category": "Professional",
+    "mode": "api",
+    "input": "name",
+    "url": "https://info.orcid.org/what-is-orcid/services/public-api/",
+    "note": "Anonymous public researcher search. Access and rate limits depend on ORCID policy; a name match is not identity confirmation."
+  },
+  {
+    "id": "openalex",
+    "name": "OpenAlex",
+    "category": "Professional",
+    "mode": "api",
+    "input": "name",
+    "url": "https://help.openalex.org/data/authors/",
+    "note": "Anonymous public author search, subject to current access and rate limits. Names and affiliations need manual verification."
+  },
+  {
+    "id": "wikidata",
+    "name": "Wikidata",
+    "category": "Professional",
+    "mode": "api",
+    "input": "name",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+    "note": "Public entity search; names alone do not establish identity."
+  },
+  {
+    "id": "hunchly",
+    "name": "Hunchly",
+    "category": "Evidence",
+    "mode": "import",
+    "url": "https://hunch.ly/",
+    "note": "Import CSV/JSON/text exports. Capture requires the external Hunchly application."
+  }
 ]
