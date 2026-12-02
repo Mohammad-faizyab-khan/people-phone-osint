@@ -11,7 +11,7 @@
       "visibility": "private"
     }
   },
-  "postCreateCommand": "python -m pip install -r requirements-tools.txt && python setup_tools.py",
+  "postCreateCommand": "bash .devcontainer/bootstrap.sh",
   "postStartCommand": "bash .devcontainer/start.sh",
   "customizations": {
     "codespaces": {

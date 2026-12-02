@@ -150,7 +150,7 @@ def collect(tool,ctx):
             data=[{k:r.get(k) for k in ('orcid-id','given-names','family-names','institution-name')} for r in (raw.get('expanded-result') or [])]
         elif tool=='openalex':
             raw=request_json('https://api.openalex.org/authors?'+urlencode({'search':name,'per-page':5}))
-            data=[{'id':r.get('id'),'name':r.get('display_name'),'orcid':r.get('orcid'),'works_count':r.get('works_count'),'institutions':[i.get('display_name') for i in r.get('last_known_institutions',[])]} for r in raw.get('results',[])]
+            data=[{'id':r.get('id'),'name':r.get('display_name'),'orcid':r.get('orcid'),'works_count':r.get('works_count'),'institutions':[i.get('display_name') for i in (r.get('last_known_institutions') or [])]} for r in raw.get('results',[])]
         if c['mode']=='cli':
             partial=any(word in data['output'].lower() for word in ('access denied','too many errors','connection error','captcha','error:','failed','no api key','not configured'))
             if isinstance(data.get('structured'),dict):

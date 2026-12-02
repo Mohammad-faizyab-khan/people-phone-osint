@@ -68,6 +68,8 @@ class Collectors(unittest.TestCase):
     @patch.dict(os.environ,{'OPENALEX_KEY':'secret'},clear=True)
     @patch('app.request_json',return_value={'results':[{'id':'https://openalex.org/A1','display_name':'Example','works_count':2,'last_known_institutions':[{'display_name':'Example University'}]}]})
     def test_openalex(self,get):self.assertEqual(app.collect('openalex',self.ctx)['data'][0]['institutions'],['Example University'])
+    @patch('app.request_json',return_value={'results':[{'id':'https://openalex.org/A1','display_name':'Example','last_known_institutions':None}]})
+    def test_openalex_null_institutions(self,get):self.assertEqual(app.collect('openalex',self.ctx)['data'][0]['institutions'],[])
     @patch('app.request_json',return_value=['wrong','shape'])
     def test_malformed_provider(self,get):self.assertEqual(app.collect('wikidata',self.ctx)['status'],'INVALID_RESPONSE')
     def test_missing_input(self):
