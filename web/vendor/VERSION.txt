@@ -1,0 +1,2 @@
+libphonenumber-js 1.13.17
+Source: https://github.com/catamphetamine/libphonenumber-js
