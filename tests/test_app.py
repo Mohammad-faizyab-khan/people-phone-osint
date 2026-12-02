@@ -73,6 +73,12 @@ class Collectors(unittest.TestCase):
     def test_cli_no_shell(self,run):
         run.return_value.returncode=0;run.return_value.stdout='candidate';run.return_value.stderr=''
         app.run_cli('sherlock',self.ctx);self.assertIs(run.call_args.kwargs['shell'],False);self.assertIn('--site',run.call_args.args[0]);self.assertIn(self.ctx['username'],run.call_args.args[0])
+    @patch('app.subprocess.run')
+    def test_maigret_windows_encoding_and_scope(self,run):
+        run.return_value.returncode=0;run.return_value.stdout='candidate';run.return_value.stderr=''
+        app.run_cli('maigret',self.ctx)
+        self.assertEqual(run.call_args.kwargs['env']['PYTHONIOENCODING'],'utf-8')
+        for flag in ['--no-progressbar','--no-extracting','--no-recursion','--no-autoupdate']:self.assertIn(flag,run.call_args.args[0])
 
 class HTTP(unittest.TestCase):
     @classmethod

@@ -72,9 +72,9 @@ def capability(c):
 def run_cli(tool,ctx):
     with tempfile.TemporaryDirectory(prefix='people-phone-') as tmp:
         if tool=='sherlock':cmd=[sys.executable,'-m','sherlock_project',ctx['username'],'--site','GitHub','--site','GitLab','--timeout','8','--no-color','--output',str(Path(tmp)/'result.txt')]
-        elif tool=='maigret':cmd=[sys.executable,'-m','maigret',ctx['username'],'--top-sites','5','--no-recursion','--timeout','8','--max-connections','2','--json','simple','--folderoutput',tmp]
+        elif tool=='maigret':cmd=[sys.executable,'-m','maigret',ctx['username'],'--site','GitHub','--site','GitLab','--no-recursion','--no-extracting','--no-autoupdate','--no-color','--no-progressbar','--dns-resolver','threaded','--retries','0','--timeout','8','--max-connections','2','--json','simple','--folderoutput',tmp]
         else:cmd=['phoneinfoga','scan','-n',ctx['phone']]
-        try:p=subprocess.run(cmd,cwd=tmp,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=90,shell=False)
+        try:p=subprocess.run(cmd,cwd=tmp,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=90,shell=False,env={**os.environ,'PYTHONIOENCODING':'utf-8','PYTHONUTF8':'1'})
         except subprocess.TimeoutExpired:raise ProviderError('TIMEOUT','Collector exceeded its 90 second limit.') from None
         if p.returncode:raise ProviderError('TOOL_ERROR','Collector failed. Check the installed version and provider configuration.')
         files={f.name:f.read_text(encoding='utf-8',errors='replace')[:100000] for f in Path(tmp).rglob('*') if f.is_file() and f.stat().st_size<500000}
@@ -112,6 +112,9 @@ def collect(tool,ctx):
         elif tool=='openalex':
             raw=request_json('https://api.openalex.org/authors?'+urlencode({'search':name,'per-page':5,'api_key':os.environ['OPENALEX_KEY']}))
             data=[{'id':r.get('id'),'name':r.get('display_name'),'orcid':r.get('orcid'),'works_count':r.get('works_count'),'institutions':[i.get('display_name') for i in r.get('last_known_institutions',[])]} for r in raw.get('results',[])]
+        if c['mode']=='cli':
+            partial=any(word in data['output'].lower() for word in ('access denied','too many errors','connection error','captcha'))
+            return {**result,'status':'PARTIAL' if partial else 'COMPLETED_UNVERIFIED','data':data}
         return {**result,'status':'OK' if data else 'NO_RESULTS','data':data}
     except ProviderError as e:return {**result,'status':e.status,'message':str(e)}
     except Exception:return {**result,'status':'INVALID_RESPONSE','message':'Collector returned an unexpected response.'}
